@@ -11,7 +11,7 @@ google_doc_id = "14TtaVGAdt364zGGgyDGgmHYjvddUZ_Ch6A_55Ta4OGo"
 # Search engine ownership verification meta tags (Google Search Console, Yandex Webmaster, Bing).
 [verification]
 google = "pTb1qasYWMQec8-StESP4izNvLvCJ9eQD2v6Szu0gDw"
-yandex = ""
+yandex = "0ce6e78f6c9aa50f"
 
 [person]
 name = "Ruslan Belkov"
