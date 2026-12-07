@@ -9,6 +9,7 @@ The `.github/workflows/deploy.yml` workflow runs every Monday, on every push to 
 1. `python scripts/cv.py fetch` downloads the Google Doc as HTML (`export?format=zip`) and `.docx` into `source/`. Text and formatting come from the HTML export. Paragraph spacing comes from the `.docx` export, because the HTML export applies the "Normal text" spacing that Docs itself does not render.
 2. `python scripts/cv.py build` turns the export into structured content `content/cv.json` plus `content/photo.jpg`, then builds `_site/`. The site contains:
    - `index.html`: semantic HTML with meta description, Open Graph, JSON-LD (`ProfilePage` / `Person`) and a dark theme;
+   - `favicon.png` (96×96) and `favicon.ico` (16×16, 32×32, 48×48): the RB monogram at stable URLs that search engines can crawl;
    - `robots.txt`;
    - `sitemap.xml`;
    - `CNAME`.

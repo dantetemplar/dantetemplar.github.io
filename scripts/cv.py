@@ -449,13 +449,6 @@ h1{font-size:27px}.hero .role{font-size:15.5px;line-height:1.35;margin-bottom:12
 @media print{.sidebar,.totop{display:none!important}.cv{padding:0}body{font-size:12px}.item{break-inside:avoid}a::after{content:none!important}}
 """
 
-FAVICON = (
-    "data:image/svg+xml,"
-    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231155cc'/%3E"
-    "%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ERB%3C/text%3E%3C/svg%3E"
-)
-
-
 def esc(s: str) -> str:
     return html.escape(s or "", quote=True)
 
@@ -519,6 +512,19 @@ def plain(html_str: str) -> str:
 FONTS = ROOT / "assets" / "fonts"
 
 
+def make_favicon(out: Path) -> None:
+    """Keep the RB monogram at stable, crawlable URLs for browsers and search results."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    image = Image.new("RGBA", (384, 384))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((0, 0, 383, 383), radius=84, fill="#1155cc")
+    font = ImageFont.truetype(str(FONTS / "Lato-bold.ttf"), 168)
+    draw.text((192, 252), "RB", font=font, fill="white", anchor="ms")
+    image.resize((96, 96), Image.Resampling.LANCZOS).save(out / "favicon.png")
+    image.save(out / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+
+
 def make_og_image(person: dict, host: str, out: Path) -> tuple[int, int]:
     """1200x630 JPEG link-preview card (Telegram, Slack, LinkedIn, X...): photo + name + role."""
     from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -579,6 +585,7 @@ def cmd_render() -> None:
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
+    make_favicon(SITE)
     has_photo = PHOTO.exists()
     if has_photo:
         shutil.copy(PHOTO, SITE / "photo.jpg")
@@ -682,7 +689,8 @@ def cmd_render() -> None:
 <meta name="author" content="{esc(person['name'])}">
 {verification}<link rel="canonical" href="{url}/">
 <meta name="theme-color" content="#1155cc">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}/">
 <meta property="og:site_name" content="{esc(host)}">
