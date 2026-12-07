@@ -45,7 +45,7 @@
             "lh": 1.0,
             "align": "justify"
           },
-          "html": "Co-founder of a student developer community whose services are used by over 90% of Innopolis University students. Experienced in rapid prototyping, scalable architecture, and competitive programming. Captain of the Tatarstan National Team in Product Programming and holder of the Master of Sports title in programming. An enthusiastic technophile with a passion for innovation, I enjoy tackling complex challenges, exploring emerging technologies, and experimenting with unconventional setups, including Nobara OS, the QGMLWY keyboard layout, and vertical mice."
+          "html": "Founder of a student developer community “one-zero-eight” whose services are used by over 90% of Innopolis University students. Experienced in rapid prototyping, scalable architecture, and competitive programming. Captain of the Tatarstan National Team in Product Programming and holder of the Master of Sports title in programming. An enthusiastic technophile with a passion for innovation, I enjoy tackling complex challenges, exploring emerging technologies, and experimenting with unconventional setups, including Nobara OS, the QGMLWY keyboard layout, and vertical mice."
         }
       ],
       "id": "summary",
@@ -131,7 +131,7 @@
       "intro": [],
       "items": [
         {
-          "title_html": "Software Engineer at R77 AI, Contract",
+          "title_html": "Forward Deployed Software Engineer at R77 AI, Contract",
           "meta": "Jul 2024 - Present",
           "meta_kind": "date",
           "style": {
@@ -163,7 +163,7 @@
                 "lh": 1.0,
                 "align": "justify"
               },
-              "html": "Developed a Retrieval-Augmented Generation (RAG) system for AlfaBank to assist third-party developers in integrating with the bank’s APIs (<a href=\"https://developers.alfabank.ru\">developers.alfabank.ru</a>). The assistant was embedded directly on the website in a chat format, providing real-time guidance and reducing support load. Achieved a 70% exact-answer rate and decreased the average number of daily emails to the RAN team by 30%."
+              "html": "Built and deployed an LLM-powered developer-support assistant for AlfaBank’s developers documentation (<a href=\"https://developers.alfabank.ru\">developers.alfabank.ru</a>), delivering real-time streamed responses. Used LangChain and LangGraph to implement an agentic RAG workflow with tool-calling retrieval, persistent conversational memory, and context-budget management. Integrated OpenAI-compatible LLM and embedding APIs with MongoDB hybrid vector and full-text search. Developed pipelines to normalize structured OpenAPI specifications, tabular XLSX Q&amp;A data, and unstructured text documentation into a searchable knowledge base, with prompt engineering for grounded, cited answers. Added offline retrieval and answer-quality evaluation using llm-as-judge approach with Jev model, MLflow experiment tracking, and Phoenix/OpenTelemetry tracing with Grafana dashboards. Achieved a 70% exact-answer rate and reduced average daily emails to the RAN team by 30%."
             },
             {
               "type": "p",
@@ -171,7 +171,7 @@
                 "lh": 1.0,
                 "align": "justify"
               },
-              "html": "Developed a multilingual AI chatbot for a Bureau of Kazakhstan to assist users with statistical forms, information searches, and technical support. The bot processes queries in real time, collects user feedback, and integrates with the contact center's CRM to handle unresolved issues and improve service quality."
+              "html": "Developed and shipped a multilingual AI chatbot for the Bureau of National Statistics of Kazakhstan to help users complete statistical forms, find information, and get technical support. Built a RAG pipeline with FastAPI, OpenAI-compatible LLM APIs, and LanceDB hybrid search to answer questions in real time using official documentation and common Q&amp;A. The bot supports follow-up questions and voice input and output through OpenAI’s speech APIs. Added end-to-end tracing with Langfuse to track LLM calls, search queries, and retrieved sources, and integrated Bitrix CRM so users can escalate unresolved issues to contact center operators."
             },
             {
               "type": "p",
@@ -179,7 +179,7 @@
                 "lh": 1.0,
                 "align": "justify"
               },
-              "html": "Developed a Telegram bot for restaurants to automate feedback collection, analysis, and reporting from platforms like Google Maps, Yandex, 2GIS, Instagram, and TripAdvisor. Integrated ChatGPT for sentiment analysis and actionable insights, provided real-time notifications, daily reports, and enabled staff feedback submission."
+              "html": "Developed a Telegram bot for restaurants to automate feedback collection, analysis, and reporting from platforms like Google Maps, Yandex, 2GIS, Instagram, and TripAdvisor. Integrated GPT for sentiment analysis and actionable insights, provided real-time notifications, daily reports, and enabled staff feedback submission."
             },
             {
               "type": "p",
@@ -1416,5 +1416,5 @@
     0.9158
   ],
   "photo_sha256": "4f607ec01421957e3fe9ebc4bdb0432f107064f6cc6164d605cb83310a8a6b39",
-  "updated": "2026-11-17"
+  "updated": "2026-12-07"
 }
