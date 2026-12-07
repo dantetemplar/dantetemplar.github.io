@@ -376,6 +376,11 @@ def cmd_parse() -> None:
 # --------------------------------------------------------------------------- render
 
 CSS = r"""
+@font-face{font-family:"Lato";font-style:normal;font-weight:400;font-display:optional;src:url("fonts/Lato-regular.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-style:normal;font-weight:700;font-display:optional;src:url("fonts/Lato-bold.woff2") format("woff2")}
+@font-face{font-family:"Lato";font-style:italic;font-weight:400;font-display:optional;src:url("fonts/Lato-italic.woff2") format("woff2")}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:700 800;font-display:optional;src:url("fonts/Raleway-cyrillic.woff2") format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:700 800;font-display:optional;src:url("fonts/Raleway-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--bg:#fff;--ink:#1d1d1f;--body:#2b2b2e;--muted:#5f6368;--line:#e6e6e9;--soft:#f5f5f7;
 --accent:#1155cc;--accent-soft:#e8f0fe;--win:#137333;--win-soft:#e6f4ea;--fin:#8a5a00;--fin-soft:#fef3d8;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#121214;--ink:#f2f2f4;--body:#d6d6da;--muted:#a1a1aa;--line:#2a2a2e;
@@ -386,6 +391,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Lato",system
 .cv{max-width:880px;margin:0 auto;padding:40px 20px 56px}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+.cv p a,.bullets a{text-decoration:underline;text-underline-offset:2px}
 .hero{text-align:center;margin-bottom:22px}
 h1{font:800 34px/1.15 "Raleway",system-ui,sans-serif;margin:0 0 6px;letter-spacing:.03em;text-transform:uppercase}
 .hero .role{font-size:17px;color:var(--ink);margin:0 0 10px;text-align:center;hyphens:none;line-height:1.35}
@@ -407,11 +413,12 @@ h1{font:800 34px/1.15 "Raleway",system-ui,sans-serif;margin:0 0 6px;letter-spaci
 .sidebar a{display:block;margin-left:-2px;padding:7px 14px;border-left:2px solid transparent;white-space:normal}
 .sidebar a.active{color:var(--accent);border-left-color:var(--accent)}}
 @media (min-width:1300px){.layout{grid-template-columns:1fr minmax(0,880px) 1fr;column-gap:0}.sidebar{justify-self:end;width:200px}}
+section{scroll-margin-top:12px}
 /* phones / tablets: the same nav as a top bar of chips that slides in once the header is scrolled past */
 @media (max-width:959px){
 .sidebar nav{position:fixed;top:0;left:0;right:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
-box-shadow:0 2px 10px rgba(0,0,0,.06);transform:translateY(-110%);transition:transform .25s ease}
-body.nav-on .sidebar nav{transform:none}
+box-shadow:0 2px 10px rgba(0,0,0,.06);visibility:hidden;transform:translateY(-110%);transition:transform .25s ease,visibility .25s}
+body.nav-on .sidebar nav{visibility:visible;transform:none}
 .sidebar ul{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sidebar ul::-webkit-scrollbar{display:none}
 .sidebar a{display:block;padding:7px 12px;border-radius:999px;background:var(--soft);font-size:13px}
@@ -420,10 +427,10 @@ section{scroll-margin-top:58px}}
 .totop{display:none}
 @media (max-width:959px){.totop{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:18px;z-index:10;
 width:46px;height:46px;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;
-box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
-body.totop-on .totop{opacity:1;transform:none;pointer-events:auto}}
+box-shadow:0 4px 14px rgba(0,0,0,.2);visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+body.totop-on .totop{visibility:visible;opacity:1;transform:none;pointer-events:auto}}
 @media (prefers-color-scheme:dark){.totop{color:#0d1b33}}
-section{scroll-margin-top:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sidebar nav,.totop{transition:none}}
 h2{font:800 22px/1.2 "Raleway",system-ui,sans-serif;margin:0;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:5px;height:.95em;border-radius:3px;background:var(--accent)}
 .item header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
@@ -525,6 +532,27 @@ def make_favicon(out: Path) -> None:
     image.save(out / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 
 
+def make_photo(out: Path) -> tuple[int, int, str]:
+    """Publish WebP candidates at the displayed sizes and retain a full-resolution candidate."""
+    from PIL import Image
+
+    with Image.open(PHOTO) as image:
+        width, height = image.size
+        image.save(out / "photo.webp", "WEBP", quality=82, method=6)
+        candidates = []
+        for candidate_width in (260, 400):
+            if candidate_width >= width:
+                continue
+            candidate_height = round(height * candidate_width / width)
+            filename = f"photo-{candidate_width}.webp"
+            image.resize((candidate_width, candidate_height), Image.Resampling.LANCZOS).save(
+                out / filename, "WEBP", quality=82, method=6,
+            )
+            candidates.append(f"{filename} {candidate_width}w")
+        candidates.append(f"photo.webp {width}w")
+    return width, height, ", ".join(candidates)
+
+
 def make_og_image(person: dict, host: str, out: Path) -> tuple[int, int]:
     """1200x630 JPEG link-preview card (Telegram, Slack, LinkedIn, X...): photo + name + role."""
     from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -586,13 +614,13 @@ def cmd_render() -> None:
         shutil.rmtree(SITE)
     SITE.mkdir()
     make_favicon(SITE)
+    fonts_dir = SITE / "fonts"
+    fonts_dir.mkdir()
+    for font in [*FONTS.glob("*.woff2"), *FONTS.glob("OFL-*.txt")]:
+        shutil.copy(font, fonts_dir / font.name)
     has_photo = PHOTO.exists()
     if has_photo:
-        shutil.copy(PHOTO, SITE / "photo.jpg")
-        from PIL import Image
-
-        with Image.open(PHOTO) as im:
-            pw, ph = im.size
+        pw, ph, photo_srcset = make_photo(SITE)
 
     title = f"{person['name']} — {person['job_title']}"
     host = urlparse(url).hostname or url
@@ -619,7 +647,7 @@ def cmd_render() -> None:
         "sameAs": same_as,
     }
     if has_photo:
-        person_ld["image"] = f"{url}/photo.jpg"
+        person_ld["image"] = f"{url}/photo.webp"
     if person.get("email"):
         person_ld["email"] = f"mailto:{person['email']}"
     if person.get("alumni_of"):
@@ -671,7 +699,9 @@ def cmd_render() -> None:
         f'<meta name="twitter:image" content="{url}/og.jpg">\n'
     )
     photo_tag = (
-        f'<img class="photo" src="photo.jpg" width="{pw}" height="{ph}" alt="{esc(person["name"])}" fetchpriority="high">'
+        f'<img class="photo" src="photo.webp" srcset="{photo_srcset}" '
+        'sizes="(max-width: 420px) 200px, (max-width: 640px) calc(42vw - 13.44px), 260px" '
+        f'width="{pw}" height="{ph}" alt="{esc(person["name"])}" fetchpriority="high">'
         if has_photo else ""
     )
     # keep "Full-stack" etc. in one piece; wrap only between the " · " parts
@@ -700,9 +730,9 @@ def cmd_render() -> None:
 {og_image}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(person['name'])}">
 <meta name="twitter:description" content="{esc(preview_desc)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Lato-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
 <!-- Yandex.Metrika counter -->
@@ -745,7 +775,8 @@ def cmd_render() -> None:
       ul=nav.querySelector('ul'), hero=document.querySelector('.hero'), head=document.getElementById('summary-h');
   var links=[].slice.call(nav.querySelectorAll('a'));
   var secs=links.map(function(a){{return document.getElementById(a.getAttribute('href').slice(1));}});
-  var mobile=window.matchMedia('(max-width:959px)'), current=-1;
+  var mobile=window.matchMedia('(max-width:959px)'), reducedMotion=window.matchMedia('(prefers-reduced-motion:reduce)'), current=-1;
+  var scheduled=false;
   function align(){{  /* desktop: put the first sidebar item level with the Summary heading */
     if(mobile.matches||!head||!links.length) return;
     var h=head.getBoundingClientRect(), top=aside.getBoundingClientRect().top+window.scrollY;
@@ -756,16 +787,25 @@ def cmd_render() -> None:
     var y=window.scrollY+window.innerHeight*0.3, i=0;
     secs.forEach(function(s,k){{ if(s && s.offsetTop<=y) i=k; }});
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2) i=secs.length-1;
+    var showNav=mobile.matches && window.scrollY>hero.offsetTop+hero.offsetHeight;
+    var showTop=mobile.matches && window.scrollY>window.innerHeight*1.2;
+    var activeLink=links[i];
+    var chipLeft=mobile.matches && activeLink ? activeLink.offsetLeft-ul.clientWidth/2+activeLink.offsetWidth/2 : 0;
     if(i!==current){{
       current=i;
       links.forEach(function(a,k){{ a.classList.toggle('active',k===i); }});
-      if(mobile.matches){{ var a=links[i]; ul.scrollTo({{left:a.offsetLeft-ul.clientWidth/2+a.offsetWidth/2,behavior:'smooth'}}); }}
+      if(mobile.matches) ul.scrollTo({{left:chipLeft,behavior:reducedMotion.matches?'auto':'smooth'}});
     }}
-    body.classList.toggle('nav-on',mobile.matches && window.scrollY>hero.offsetTop+hero.offsetHeight);
-    body.classList.toggle('totop-on',mobile.matches && window.scrollY>window.innerHeight*1.2);
+    body.classList.toggle('nav-on',showNav);
+    body.classList.toggle('totop-on',showTop);
   }}
-  document.querySelector('.totop').addEventListener('click',function(){{ window.scrollTo({{top:0,behavior:'smooth'}}); }});
-  window.addEventListener('scroll',update,{{passive:true}});
+  function scheduleUpdate(){{
+    if(scheduled) return;
+    scheduled=true;
+    window.requestAnimationFrame(function(){{ scheduled=false; update(); }});
+  }}
+  document.querySelector('.totop').addEventListener('click',function(){{ window.scrollTo({{top:0,behavior:reducedMotion.matches?'auto':'smooth'}}); }});
+  window.addEventListener('scroll',scheduleUpdate,{{passive:true}});
   window.addEventListener('resize',function(){{ align(); current=-1; update(); }});
   window.addEventListener('load',align);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(align);

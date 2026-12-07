@@ -10,6 +10,7 @@ The `.github/workflows/deploy.yml` workflow runs every Monday, on every push to 
 2. `python scripts/cv.py build` turns the export into structured content `content/cv.json` plus `content/photo.jpg`, then builds `_site/`. The site contains:
    - `index.html`: semantic HTML with meta description, Open Graph, JSON-LD (`ProfilePage` / `Person`) and a dark theme;
    - `favicon.png` (96×96) and `favicon.ico` (16×16, 32×32, 48×48): the RB monogram at stable URLs that search engines can crawl;
+   - responsive WebP photos and self-hosted WOFF2 fonts with their SIL Open Font License files;
    - `robots.txt`;
    - `sitemap.xml`;
    - `CNAME`.
@@ -40,6 +41,10 @@ GOOGLE_DOC_ID=<id> python scripts/cv.py fetch
 python scripts/cv.py build
 python -m http.server -d _site
 ```
+
+The main font faces are preloaded. Fonts use `font-display: optional` to avoid shifting the CV after the first paint: on a slow first visit, the browser may keep the system font for that page view instead of swapping it late. The original TTF fonts remain in `assets/fonts/` for the generated link-preview card and favicon.
+
+Run the generator tests with `python -m unittest discover -s tests -v`.
 
 ## Note
 
